@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head('Error')}"></head>
+<body>
+<main class="page narrow">
+    <h1 th:text="${status == 404} ? 'Not found' : (${status == 403} ? 'Not allowed' : (${status == 429} ? 'Too many attempts' : 'Something went wrong'))">Error</h1>
+    <p th:if="${status == 413}">The file is too large. The limit is 5 MB.</p>
+    <p th:if="${status == 429}">Too many failed sign-ins from this network. Please wait and try again later.</p>
+    <p><a th:href="@{/}">Back to the start</a></p>
+</main>
+</body>
+</html>

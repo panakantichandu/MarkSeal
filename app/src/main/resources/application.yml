@@ -1,0 +1,74 @@
+spring:
+  application:
+    name: markseal
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      data-source-properties:
+        # PostgreSQL error details quote row values (e.g. a duplicate record ID, which contains a
+        # student ID). Keep them out of exception messages, and so out of logs.
+        logServerErrorDetail: false
+  flyway:
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+      file-size-threshold: 0
+  thymeleaf:
+    cache: true
+  mvc:
+    problemdetails:
+      enabled: false
+
+server:
+  # Render (and most hosts) give the port in PORT.
+  port: ${PORT:8080}
+  # Trust X-Forwarded-For only from internal proxy addresses (Tomcat's default list), so the rate
+  # limiter sees the real client behind the hosting provider's proxy and cannot be spoofed directly.
+  forward-headers-strategy: native
+  error:
+    include-stacktrace: never
+    include-message: never
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: strict
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+markseal:
+  admin:
+    username: ${ADMIN_USERNAME}
+    password-hash: ${ADMIN_PASSWORD_HASH}
+  ingest:
+    max-reported-errors: 1000
+  publishing:
+    public-base-url: ${PUBLIC_BASE_URL}
+    statements-base-url: ${STATEMENTS_BASE_URL}
+  demo:
+    # Load the synthetic demo results (5,000 records) at startup. Off unless SEED_DEMO_DATA=true.
+    seed: ${SEED_DEMO_DATA:false}
+  login:
+    # Failed sign-ins allowed per client address per window, then refused until the window ends.
+    max-failures: 10
+    window-minutes: 15
+    max-tracked-clients: 10000
+  verify:
+    requests-per-minute: 20
+    max-tracked-clients: 50000
+
+logging:
+  level:
+    root: INFO
