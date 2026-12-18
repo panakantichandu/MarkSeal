@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-labelledby="t d">
+<title id="t">How MarkSeal detects a changed mark</title>
+<desc id="d">Four records are hashed up to one root that matches the root published on GitHub. When one mark is changed from 37.00 to 87.00, every hash above it changes and the root no longer matches.</desc>
+<style>
+text{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;fill:#f1f5fb}
+.mono{font-family:ui-monospace,Consolas,Menlo,monospace}
+.muted{fill:#a3b0c8}
+.mid{text-anchor:middle}
+.a1{opacity:1;animation:k1 14s linear infinite}@keyframes k1{0%,9.29%{opacity:0}11.79%,95.00%{opacity:1}97.50%,100%{opacity:0}}
+.a2{opacity:1;animation:k2 14s linear infinite}@keyframes k2{0%,9.29%{opacity:0}11.79%,56.43%{opacity:1}58.93%,100%{opacity:0}}
+.a3{opacity:0;animation:k3 14s linear infinite}@keyframes k3{0%,56.43%{opacity:0}58.93%,95.00%{opacity:1}97.50%,100%{opacity:0}}
+.a4{opacity:1;animation:k4 14s linear infinite}@keyframes k4{0%,9.29%{opacity:0}11.79%,95.00%{opacity:1}97.50%,100%{opacity:0}}
+.a5{opacity:1;animation:k5 14s linear infinite}@keyframes k5{0%,9.29%{opacity:0}11.79%,95.00%{opacity:1}97.50%,100%{opacity:0}}
+.a6{opacity:1;animation:k6 14s linear infinite}@keyframes k6{0%,17.86%{opacity:0}20.36%,64.29%{opacity:1}66.79%,100%{opacity:0}}
+.a7{opacity:0;animation:k7 14s linear infinite}@keyframes k7{0%,64.29%{opacity:0}66.79%,95.00%{opacity:1}97.50%,100%{opacity:0}}
+.a8{opacity:1;animation:k8 14s linear infinite}@keyframes k8{0%,17.86%{opacity:0}20.36%,95.00%{opacity:1}97.50%,100%{opacity:0}}
+.a9{opacity:1;animation:k9 14s linear infinite}@keyframes k9{0%,5.71%{opacity:0}8.21%,95.00%{opacity:1}97.50%,100%{opacity:0}}
+.a10{opacity:1;animation:k10 14s linear infinite}@keyframes k10{0%,5.71%{opacity:0}8.21%,52.86%{opacity:1}55.36%,100%{opacity:0}}
+.a11{opacity:0;animation:k11 14s linear infinite}@keyframes k11{0%,52.86%{opacity:0}55.36%,95.00%{opacity:1}97.50%,100%{opacity:0}}
+.a12{opacity:1;animation:k12 14s linear infinite}@keyframes k12{0%,5.71%{opacity:0}8.21%,95.00%{opacity:1}97.50%,100%{opacity:0}}
+.a13{opacity:1;animation:k13 14s linear infinite}@keyframes k13{0%,5.71%{opacity:0}8.21%,95.00%{opacity:1}97.50%,100%{opacity:0}}
+.a14{opacity:1;animation:k14 14s linear infinite}@keyframes k14{0%,14.29%{opacity:0}16.79%,60.71%{opacity:1}63.21%,100%{opacity:0}}
+.a15{opacity:0;animation:k15 14s linear infinite}@keyframes k15{0%,60.71%{opacity:0}63.21%,95.00%{opacity:1}97.50%,100%{opacity:0}}
+.a16{opacity:1;animation:k16 14s linear infinite}@keyframes k16{0%,14.29%{opacity:0}16.79%,95.00%{opacity:1}97.50%,100%{opacity:0}}
+.a17{opacity:1;animation:k17 14s linear infinite}@keyframes k17{0%,22.86%{opacity:0}25.36%,68.57%{opacity:1}71.07%,100%{opacity:0}}
+.a18{opacity:0;animation:k18 14s linear infinite}@keyframes k18{0%,68.57%{opacity:0}71.07%,95.00%{opacity:1}97.50%,100%{opacity:0}}
+.orig{animation:orig 14s linear infinite}@keyframes orig{0%,44.29%{opacity:1}46.43%,95.00%{opacity:0}100%{opacity:1}}
+.a19{opacity:0;animation:k19 14s linear infinite}@keyframes k19{0%,45.71%{opacity:0}48.21%,95.00%{opacity:1}97.50%,100%{opacity:0}}
+.a20{opacity:1;animation:k20 14s linear infinite}@keyframes k20{0%,29.29%{opacity:0}31.79%,68.57%{opacity:1}71.07%,100%{opacity:0}}
+.a21{opacity:0;animation:k21 14s linear infinite}@keyframes k21{0%,70.71%{opacity:0}73.21%,95.00%{opacity:1}97.50%,100%{opacity:0}}
+.a22{opacity:0;animation:k22 14s linear infinite}@keyframes k22{0%,2.14%{opacity:0}4.64%,27.14%{opacity:1}29.64%,100%{opacity:0}}
+.a23{opacity:1;animation:k23 14s linear infinite}@keyframes k23{0%,30.00%{opacity:0}32.50%,41.43%{opacity:1}43.93%,100%{opacity:0}}
+.a24{opacity:0;animation:k24 14s linear infinite}@keyframes k24{0%,44.29%{opacity:0}46.79%,57.86%{opacity:1}60.36%,100%{opacity:0}}
+.a25{opacity:0;animation:k25 14s linear infinite}@keyframes k25{0%,60.71%{opacity:0}63.21%,95.00%{opacity:1}97.50%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="960" height="480" rx="14" fill="#0f1729"/>
+<path class="" d="M130 299.0C130 260 246 262 246 223.0" fill="none" stroke="#34425f" stroke-width="2"/>
+<path class="a1" d="M130 299.0C130 260 246 262 246 223.0" fill="none" stroke="#3ecf8e" stroke-width="3"/>
+<path class="" d="M363 299.0C363 260 246 262 246 223.0" fill="none" stroke="#34425f" stroke-width="2"/>
+<path class="a2" d="M363 299.0C363 260 246 262 246 223.0" fill="none" stroke="#3ecf8e" stroke-width="3"/>
+<path class="a3" d="M363 299.0C363 260 246 262 246 223.0" fill="none" stroke="#ff6b6b" stroke-width="3"/>
+<path class="" d="M597 299.0C597 260 714 262 714 223.0" fill="none" stroke="#34425f" stroke-width="2"/>
+<path class="a4" d="M597 299.0C597 260 714 262 714 223.0" fill="none" stroke="#3ecf8e" stroke-width="3"/>
+<path class="" d="M830 299.0C830 260 714 262 714 223.0" fill="none" stroke="#34425f" stroke-width="2"/>
+<path class="a5" d="M830 299.0C830 260 714 262 714 223.0" fill="none" stroke="#3ecf8e" stroke-width="3"/>
+<path class="" d="M246 177.0C246 138 480 140 480 101.0" fill="none" stroke="#34425f" stroke-width="2"/>
+<path class="a6" d="M246 177.0C246 138 480 140 480 101.0" fill="none" stroke="#3ecf8e" stroke-width="3"/>
+<path class="a7" d="M246 177.0C246 138 480 140 480 101.0" fill="none" stroke="#ff6b6b" stroke-width="3"/>
+<path class="" d="M714 177.0C714 138 480 140 480 101.0" fill="none" stroke="#34425f" stroke-width="2"/>
+<path class="a8" d="M714 177.0C714 138 480 140 480 101.0" fill="none" stroke="#3ecf8e" stroke-width="3"/>
+<g class=""><rect x="48.0" y="299.0" width="164" height="46" rx="8" fill="#1a2540" stroke="#34425f" stroke-width="1.5"/><text class="mono mid" x="130" y="328" font-size="17"></text></g>
+<g class="a9"><rect x="48.0" y="299.0" width="164" height="46" rx="8" fill="#1a2540" stroke="#3ecf8e" stroke-width="2.5"/><text class="mono mid" x="130" y="328" font-size="17">1c866e39…</text></g>
+<g class=""><rect x="281.0" y="299.0" width="164" height="46" rx="8" fill="#1a2540" stroke="#34425f" stroke-width="1.5"/><text class="mono mid" x="363" y="328" font-size="17"></text></g>
+<g class="a10"><rect x="281.0" y="299.0" width="164" height="46" rx="8" fill="#1a2540" stroke="#3ecf8e" stroke-width="2.5"/><text class="mono mid" x="363" y="328" font-size="17">66028a50…</text></g>
+<g class="a11"><rect x="281.0" y="299.0" width="164" height="46" rx="8" fill="#1a2540" stroke="#ff6b6b" stroke-width="2.5"/><text class="mono mid" x="363" y="328" font-size="17">9ef0c3d8…</text></g>
+<g class=""><rect x="515.0" y="299.0" width="164" height="46" rx="8" fill="#1a2540" stroke="#34425f" stroke-width="1.5"/><text class="mono mid" x="597" y="328" font-size="17"></text></g>
+<g class="a12"><rect x="515.0" y="299.0" width="164" height="46" rx="8" fill="#1a2540" stroke="#3ecf8e" stroke-width="2.5"/><text class="mono mid" x="597" y="328" font-size="17">a71e39ba…</text></g>
+<g class=""><rect x="748.0" y="299.0" width="164" height="46" rx="8" fill="#1a2540" stroke="#34425f" stroke-width="1.5"/><text class="mono mid" x="830" y="328" font-size="17"></text></g>
+<g class="a13"><rect x="748.0" y="299.0" width="164" height="46" rx="8" fill="#1a2540" stroke="#3ecf8e" stroke-width="2.5"/><text class="mono mid" x="830" y="328" font-size="17">d0bc605c…</text></g>
+<g class=""><rect x="164.0" y="177.0" width="164" height="46" rx="8" fill="#1a2540" stroke="#34425f" stroke-width="1.5"/><text class="mono mid" x="246" y="206" font-size="17"></text></g>
+<g class="a14"><rect x="164.0" y="177.0" width="164" height="46" rx="8" fill="#1a2540" stroke="#3ecf8e" stroke-width="2.5"/><text class="mono mid" x="246" y="206" font-size="17">5df0bc17…</text></g>
+<g class="a15"><rect x="164.0" y="177.0" width="164" height="46" rx="8" fill="#1a2540" stroke="#ff6b6b" stroke-width="2.5"/><text class="mono mid" x="246" y="206" font-size="17">5ec9136a…</text></g>
+<g class=""><rect x="632.0" y="177.0" width="164" height="46" rx="8" fill="#1a2540" stroke="#34425f" stroke-width="1.5"/><text class="mono mid" x="714" y="206" font-size="17"></text></g>
+<g class="a16"><rect x="632.0" y="177.0" width="164" height="46" rx="8" fill="#1a2540" stroke="#3ecf8e" stroke-width="2.5"/><text class="mono mid" x="714" y="206" font-size="17">882c81b5…</text></g>
+<g class=""><rect x="398.0" y="55.0" width="164" height="46" rx="8" fill="#1a2540" stroke="#34425f" stroke-width="1.5"/><text class="mono mid" x="480" y="84" font-size="17"></text></g>
+<g class="a17"><rect x="398.0" y="55.0" width="164" height="46" rx="8" fill="#1a2540" stroke="#3ecf8e" stroke-width="2.5"/><text class="mono mid" x="480" y="84" font-size="17">424bfa5d…</text></g>
+<g class="a18"><rect x="398.0" y="55.0" width="164" height="46" rx="8" fill="#1a2540" stroke="#ff6b6b" stroke-width="2.5"/><text class="mono mid" x="480" y="84" font-size="17">7743e45f…</text></g>
+<path d="M130 345V366" stroke="#34425f" stroke-width="2"/><rect x="48" y="366" width="164" height="46" rx="8" fill="#1a2540"/><text x="64" y="395" font-size="17">Asha</text>
+<text class="" x="196" y="395" font-size="17" text-anchor="end" font-weight="600" style="fill:#f1f5fb">91.00</text>
+<path d="M363 345V366" stroke="#34425f" stroke-width="2"/><rect x="281" y="366" width="164" height="46" rx="8" fill="#1a2540"/><text x="297" y="395" font-size="17">Ravi</text>
+<text class="orig" x="429" y="395" font-size="17" text-anchor="end" font-weight="600" style="fill:#f1f5fb">37.00</text>
+<rect class="a19" x="281" y="366" width="164" height="46" rx="8" fill="none" stroke="#ff6b6b" stroke-width="2.5"/>
+<text class="a19" x="429" y="395" font-size="17" text-anchor="end" font-weight="600" style="fill:#ff6b6b">87.00</text>
+<path d="M597 345V366" stroke="#34425f" stroke-width="2"/><rect x="515" y="366" width="164" height="46" rx="8" fill="#1a2540"/><text x="531" y="395" font-size="17">Meena</text>
+<text class="" x="663" y="395" font-size="17" text-anchor="end" font-weight="600" style="fill:#f1f5fb">78.50</text>
+<path d="M830 345V366" stroke="#34425f" stroke-width="2"/><rect x="748" y="366" width="164" height="46" rx="8" fill="#1a2540"/><text x="764" y="395" font-size="17">Kiran</text>
+<text class="" x="896" y="395" font-size="17" text-anchor="end" font-weight="600" style="fill:#f1f5fb">64.00</text>
+<text class="muted" x="24" y="72" font-size="15">Root hash of the batch</text><path d="M184 67H388" stroke="#34425f" stroke-dasharray="4 5"/>
+<text class="muted" x="664" y="50" font-size="15">Root published on GitHub</text><text class="mono" x="664" y="76" font-size="17">424bfa5d…</text>
+<text class="a20" x="664" y="104" font-size="17" font-weight="600" style="fill:#3ecf8e">✓ Match: verified</text><text class="a21" x="664" y="104" font-size="17" font-weight="600" style="fill:#ff6b6b">✗ Mismatch: tampering detected</text>
+<text class="mid a22" x="480" y="455" font-size="19">Every record is hashed, and the hashes combine into one root.</text>
+<text class="mid a23" x="480" y="455" font-size="19">The root is published, so anyone can check a result against it.</text>
+<text class="mid a24" x="480" y="455" font-size="19">Someone edits one mark in the database: 37.00 becomes 87.00.</text>
+<text class="mid a25" x="480" y="455" font-size="19">Every hash above it changes, and the root no longer matches.</text>
+</svg>

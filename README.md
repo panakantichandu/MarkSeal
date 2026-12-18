@@ -1,4 +1,10 @@
-# MarkSeal
+<h1 align="center">
+  <img src="docs/banner.svg" alt="MarkSeal: tamper-evident college results, checked in the student's own browser" width="960">
+</h1>
+
+<p align="center">
+  <a href="https://github.com/panakantichandu/MarkSeal/actions/workflows/ci.yml"><img src="https://github.com/panakantichandu/MarkSeal/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+</p>
 
 Tamper-evident college results. Staff upload marks as CSV, MarkSeal checks every row, then seals
 the batch with a Merkle tree and gives you a small JSON statement containing the tree's root. You
@@ -37,6 +43,10 @@ All data in this repository is synthetic.
 | **"Try to cheat" demo.** Public and stateless. Change one mark of a sealed synthetic batch and watch the hashes change from the record to the root. The page turns red and the altered record is located. | `/demo` |
 
 ## How the seal works (MS1-SHA256)
+
+<p align="center">
+  <img src="docs/tamper.svg" alt="Animation: four records are hashed up to one root that matches the root published on GitHub. Changing one mark from 37.00 to 87.00 changes every hash above it, so the root no longer matches." width="960">
+</p>
 
 This is the complete algorithm, so anyone can check a result without MarkSeal's code.
 `merkle/src/test/resources/test-vectors/ms1-vectors.json` holds vectors that both the Java and
