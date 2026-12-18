@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - uses: actions/setup-node@v7   # runs the browser-code tests (node --test)
+        with:
+          node-version: "24"
+      - name: Unit, integration (Testcontainers PostgreSQL 18) and browser-code tests
+        run: mvn -B verify
+
+  docker:
+    name: Docker image smoke test
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: markseal
+          POSTGRES_PASSWORD: ci-only-not-a-secret
+          POSTGRES_DB: markseal
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U markseal"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: markseal:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Run the image in 512 MB with the demo seed, then check it
+        run: |
+          set -euo pipefail
+          HASH=$(echo "ci only password, not a secret" | docker run --rm -i markseal:ci hash-password)
+          docker run -d --name markseal --network host --memory 512m --memory-swap 512m \
+            -e DATABASE_URL=jdbc:postgresql://localhost:5432/markseal \
+            -e DATABASE_USERNAME=markseal -e DATABASE_PASSWORD=ci-only-not-a-secret \
+            -e PUBLIC_BASE_URL=http://localhost:8080 \
+            -e STATEMENTS_BASE_URL=http://localhost:8080/statements/ \
+            -e ADMIN_USERNAME=admin -e ADMIN_PASSWORD_HASH="$HASH" \
+            -e SEED_DEMO_DATA=true \
+            markseal:ci
+          for i in $(seq 1 90); do
+            if docker logs markseal 2>&1 | grep -q "Demo data:"; then break; fi
+            sleep 2
+          done
+          docker logs markseal 2>&1 | tail -n 20
+          curl -fsS http://localhost:8080/actuator/health
+          curl -fsS -o /dev/null http://localhost:8080/demo
+          curl -fsS http://localhost:8080/api/demo/batch | grep -q '"recordCount":60'
+          test "$(docker exec markseal id -u)" != "0"   # runs as a non-root user
+          docker stats --no-stream --format "memory: {{.MemUsage}}" markseal
