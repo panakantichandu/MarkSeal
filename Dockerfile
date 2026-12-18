@@ -13,7 +13,7 @@ RUN --mount=type=cache,target=/root/.m2 \
  && cp app/target/markseal-app-*.jar /src/app.jar
 
 # ---- Run: JRE only, non-root, sized for a 512 MB instance. ----
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 RUN addgroup -S markseal && adduser -S -G markseal -H -s /sbin/nologin markseal
 WORKDIR /app
 # Owned by root and not writable by the app user.
