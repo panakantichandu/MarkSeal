@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head(${batch.seriesCode} + ' v' + ${batch.version})}"></head>
+<body>
+<header th:replace="~{fragments :: adminNav}"></header>
+<main class="page">
+    <div th:replace="~{fragments :: flash}"></div>
+    <p><a th:href="@{/admin/series/{id}(id=${batch.seriesId})}" th:text="'← ' + ${batch.seriesTitle}"></a></p>
+    <h1><span th:text="${batch.seriesCode}"></span> · version <span th:text="${batch.version}"></span>
+        <span class="tag" th:text="${batch.status}"></span></h1>
+
+    <dl class="facts">
+        <dt>Batch ID</dt><dd><code th:text="${batch.id}"></code></dd>
+        <th:block th:if="${batch.correctionReason}">
+            <dt>Correction reason</dt><dd th:text="${batch.correctionReason}"></dd>
+        </th:block>
+        <th:block th:if="${batch.previousRootHex()}">
+            <dt>Previous root</dt><dd><code th:text="${batch.previousRootHex()}"></code></dd>
+        </th:block>
+        <th:block th:if="${batch.sealed()}">
+            <dt>Root</dt><dd><code th:text="${batch.rootHex()}"></code></dd>
+            <dt>Records</dt><dd th:text="${batch.recordCount}"></dd>
+            <dt>Algorithm</dt><dd th:text="${batch.algorithm}"></dd>
+            <dt>Sealed at</dt><dd th:text="${batch.sealedAt}"></dd>
+        </th:block>
+    </dl>
+
+    <form th:unless="${batch.sealed()}" th:action="@{/admin/batches/{id}/seal(id=${batch.id})}" method="post">
+        <p>Sealing is permanent: sealed marks can only be changed by a correction, which creates a new version.</p>
+        <button type="submit">Seal this version</button>
+    </form>
+
+    <section th:if="${batch.sealed()}">
+        <p>
+            <a th:href="@{/admin/batches/{id}/statement.json(id=${batch.id})}">Download statement (JSON)</a>
+            · commit it to the public repository as <code th:text="'statements/' + ${batch.id} + '.json'"></code>
+            · <a th:href="@{/admin/batches/{id}/export.csv(id=${batch.id})}">Export records (CSV)</a>
+        </p>
+        <h2>Audit</h2>
+        <form th:action="@{/admin/batches/{id}/audit(id=${batch.id})}" method="post">
+            <button type="submit">Run full audit</button>
+        </form>
+        <div th:if="${audit}">
+            <p th:class="${audit.clean()} ? 'flash ok' : 'flash bad'">
+                Last audit <span th:text="${audit.finishedAt()}"></span>:
+                <span th:text="${audit.clean()} ? 'all records match the sealed root.' : 'records do NOT match the sealed root.'"></span>
+            </p>
+            <p th:if="${audit.rootMatchesGithub() == null}" class="flash bad">
+                The published statement could not be fetched from GitHub, so the sealed root was not
+                compared with it. Commit the statement, then audit again.</p>
+            <p th:if="${audit.rootMatchesGithub() == true}" class="muted">The sealed root matches the statement published on GitHub.</p>
+            <p th:if="${audit.rootMatchesGithub() == false}" class="flash bad">The sealed root does NOT match the statement published on GitHub.</p>
+            <ul th:unless="${audit.clean()}">
+                <li>Records read: <span th:text="${audit.recordsRead()}"></span></li>
+                <li th:if="${audit.missingRows() > 0}">Missing rows: <span th:text="${audit.missingRows()}"></span></li>
+                <li th:if="${audit.unexpectedRows() > 0}">Unexpected extra rows: <span th:text="${audit.unexpectedRows()}"></span></li>
+                <li th:unless="${audit.nodeTreeMatches()}">The stored tree nodes no longer match the sealed root.</li>
+                <li th:if="${audit.unexplainedNodes() > 0}">The stored tree is internally inconsistent, so some altered records may not be located.</li>
+                <li th:if="${!audit.rootMatches() and audit.altered().isEmpty()}">The root differs but no record could be located: the stored tree nodes were probably rewritten too.</li>
+            </ul>
+            <table th:unless="${audit.altered().isEmpty()}">
+                <thead><tr><th>Leaf</th><th>Altered record</th></tr></thead>
+                <tbody>
+                <tr th:each="f : ${audit.altered()}">
+                    <td th:text="${f.leafIndex()}"></td>
+                    <td th:text="${f.recordId()} ?: '(row missing)'"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <h2>Records</h2>
+    <table>
+        <thead><tr><th>Record</th><th>Student</th><th>Name</th><th>Subject</th><th>Marks</th><th>Max</th><th>Pass</th></tr></thead>
+        <tbody>
+        <tr th:each="r : ${records}" th:class="${r.corrected()} ? 'corrected'">
+            <td><code th:text="${r.recordId()}"></code></td>
+            <td th:text="${r.studentId()}"></td>
+            <td th:text="${r.studentName()}"></td>
+            <td th:text="${r.subjectCode()} + ' ' + ${r.subjectName()}"></td>
+            <td th:text="${r.marks()}"></td>
+            <td th:text="${r.maxMarks()}"></td>
+            <td th:text="${r.passMarks()}"></td>
+        </tr>
+        </tbody>
+    </table>
+    <p th:if="${nextAfter}"><a th:href="@{/admin/batches/{id}(id=${batch.id},after=${nextAfter})}">Next page</a></p>
+</main>
+</body>
+</html>
