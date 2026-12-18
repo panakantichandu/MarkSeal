@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240" role="img" aria-labelledby="t d">
+<title id="t">MarkSeal</title>
+<desc id="d">Tamper-evident college results, checked in the student's own browser. A hash tree fills in from its leaves up to a sealed root.</desc>
+<style>
+text{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;fill:#f1f5fb}
+.mono{font-family:ui-monospace,Consolas,Menlo,monospace}
+.muted{fill:#a3b0c8}
+.mid{text-anchor:middle}
+.l0{animation:l0 8s ease-in-out infinite}@keyframes l0{0%,5.0%{opacity:0}11.0%,92%{opacity:1}100%{opacity:0}}
+.l1{animation:l1 8s ease-in-out infinite}@keyframes l1{0%,16.2%{opacity:0}22.2%,92%{opacity:1}100%{opacity:0}}
+.l2{animation:l2 8s ease-in-out infinite}@keyframes l2{0%,27.5%{opacity:0}33.5%,92%{opacity:1}100%{opacity:0}}
+.l3{animation:l3 8s ease-in-out infinite}@keyframes l3{0%,38.8%{opacity:0}44.8%,92%{opacity:1}100%{opacity:0}}
+@keyframes ring{0%,44%{transform:scale(1);opacity:0}46%{opacity:.8}62%,100%{transform:scale(1.9);opacity:0}}.ring{opacity:0;transform-origin:754.0px 62px;animation:ring 8s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="960" height="240" rx="14" fill="#0f1729"/>
+<path class="" d="M600 200L622.0 154" stroke="#34425f" stroke-width="2"/>
+<path class="l1" d="M600 200L622.0 154" stroke="#3ecf8e" stroke-width="2.5"/>
+<path class="" d="M644 200L622.0 154" stroke="#34425f" stroke-width="2"/>
+<path class="l1" d="M644 200L622.0 154" stroke="#3ecf8e" stroke-width="2.5"/>
+<path class="" d="M688 200L710.0 154" stroke="#34425f" stroke-width="2"/>
+<path class="l1" d="M688 200L710.0 154" stroke="#3ecf8e" stroke-width="2.5"/>
+<path class="" d="M732 200L710.0 154" stroke="#34425f" stroke-width="2"/>
+<path class="l1" d="M732 200L710.0 154" stroke="#3ecf8e" stroke-width="2.5"/>
+<path class="" d="M776 200L798.0 154" stroke="#34425f" stroke-width="2"/>
+<path class="l1" d="M776 200L798.0 154" stroke="#3ecf8e" stroke-width="2.5"/>
+<path class="" d="M820 200L798.0 154" stroke="#34425f" stroke-width="2"/>
+<path class="l1" d="M820 200L798.0 154" stroke="#3ecf8e" stroke-width="2.5"/>
+<path class="" d="M864 200L886.0 154" stroke="#34425f" stroke-width="2"/>
+<path class="l1" d="M864 200L886.0 154" stroke="#3ecf8e" stroke-width="2.5"/>
+<path class="" d="M908 200L886.0 154" stroke="#34425f" stroke-width="2"/>
+<path class="l1" d="M908 200L886.0 154" stroke="#3ecf8e" stroke-width="2.5"/>
+<path class="" d="M622.0 154L666.0 108" stroke="#34425f" stroke-width="2"/>
+<path class="l2" d="M622.0 154L666.0 108" stroke="#3ecf8e" stroke-width="2.5"/>
+<path class="" d="M710.0 154L666.0 108" stroke="#34425f" stroke-width="2"/>
+<path class="l2" d="M710.0 154L666.0 108" stroke="#3ecf8e" stroke-width="2.5"/>
+<path class="" d="M798.0 154L842.0 108" stroke="#34425f" stroke-width="2"/>
+<path class="l2" d="M798.0 154L842.0 108" stroke="#3ecf8e" stroke-width="2.5"/>
+<path class="" d="M886.0 154L842.0 108" stroke="#34425f" stroke-width="2"/>
+<path class="l2" d="M886.0 154L842.0 108" stroke="#3ecf8e" stroke-width="2.5"/>
+<path class="" d="M666.0 108L754.0 62" stroke="#34425f" stroke-width="2"/>
+<path class="l3" d="M666.0 108L754.0 62" stroke="#3ecf8e" stroke-width="2.5"/>
+<path class="" d="M842.0 108L754.0 62" stroke="#34425f" stroke-width="2"/>
+<path class="l3" d="M842.0 108L754.0 62" stroke="#3ecf8e" stroke-width="2.5"/>
+<circle cx="600" cy="200" r="8" fill="#1a2540" stroke="#34425f" stroke-width="2"/><circle class="l0" cx="600" cy="200" r="8" fill="#3ecf8e"/>
+<circle cx="644" cy="200" r="8" fill="#1a2540" stroke="#34425f" stroke-width="2"/><circle class="l0" cx="644" cy="200" r="8" fill="#3ecf8e"/>
+<circle cx="688" cy="200" r="8" fill="#1a2540" stroke="#34425f" stroke-width="2"/><circle class="l0" cx="688" cy="200" r="8" fill="#3ecf8e"/>
+<circle cx="732" cy="200" r="8" fill="#1a2540" stroke="#34425f" stroke-width="2"/><circle class="l0" cx="732" cy="200" r="8" fill="#3ecf8e"/>
+<circle cx="776" cy="200" r="8" fill="#1a2540" stroke="#34425f" stroke-width="2"/><circle class="l0" cx="776" cy="200" r="8" fill="#3ecf8e"/>
+<circle cx="820" cy="200" r="8" fill="#1a2540" stroke="#34425f" stroke-width="2"/><circle class="l0" cx="820" cy="200" r="8" fill="#3ecf8e"/>
+<circle cx="864" cy="200" r="8" fill="#1a2540" stroke="#34425f" stroke-width="2"/><circle class="l0" cx="864" cy="200" r="8" fill="#3ecf8e"/>
+<circle cx="908" cy="200" r="8" fill="#1a2540" stroke="#34425f" stroke-width="2"/><circle class="l0" cx="908" cy="200" r="8" fill="#3ecf8e"/>
+<circle cx="622.0" cy="154" r="8" fill="#1a2540" stroke="#34425f" stroke-width="2"/><circle class="l1" cx="622.0" cy="154" r="8" fill="#3ecf8e"/>
+<circle cx="710.0" cy="154" r="8" fill="#1a2540" stroke="#34425f" stroke-width="2"/><circle class="l1" cx="710.0" cy="154" r="8" fill="#3ecf8e"/>
+<circle cx="798.0" cy="154" r="8" fill="#1a2540" stroke="#34425f" stroke-width="2"/><circle class="l1" cx="798.0" cy="154" r="8" fill="#3ecf8e"/>
+<circle cx="886.0" cy="154" r="8" fill="#1a2540" stroke="#34425f" stroke-width="2"/><circle class="l1" cx="886.0" cy="154" r="8" fill="#3ecf8e"/>
+<circle cx="666.0" cy="108" r="8" fill="#1a2540" stroke="#34425f" stroke-width="2"/><circle class="l2" cx="666.0" cy="108" r="8" fill="#3ecf8e"/>
+<circle cx="842.0" cy="108" r="8" fill="#1a2540" stroke="#34425f" stroke-width="2"/><circle class="l2" cx="842.0" cy="108" r="8" fill="#3ecf8e"/>
+<circle cx="754.0" cy="62" r="25" fill="#1a2540" stroke="#34425f" stroke-width="2"/><g class="l3"><circle cx="754.0" cy="62" r="25" fill="#3ecf8e"/><path d="M743.0 63l8 8 15-17" fill="none" stroke="#0f1729" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<circle class="ring" cx="754.0" cy="62" r="25" fill="none" stroke="#3ecf8e" stroke-width="3"/>
+<text x="48" y="116" font-size="64" font-weight="700" letter-spacing="-1.5">MarkSeal</text><text x="50" y="156" font-size="22" class="muted">Tamper-evident college results,</text><text x="50" y="186" font-size="22" class="muted">checked in the student’s own browser.</text>
+</svg>
