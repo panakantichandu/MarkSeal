@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head(${series.code})}"></head>
+<body>
+<header th:replace="~{fragments :: adminNav}"></header>
+<main class="page">
+    <div th:replace="~{fragments :: flash}"></div>
+    <h1 th:text="${series.title}">Series</h1>
+    <p class="muted"><span th:text="${series.code}"></span> · term <span th:text="${series.term}"></span>
+        · <a th:href="@{/admin/series/{id}/qr(id=${series.id})}">Student QR codes</a>
+        · <a th:href="@{/admin/series/{id}/analytics(id=${series.id})}">Analytics</a></p>
+
+    <h2>Versions</h2>
+    <table>
+        <thead><tr><th>Version</th><th>Status</th><th>Records</th><th>Sealed</th><th>Reason</th><th></th></tr></thead>
+        <tbody>
+        <tr th:each="b : ${versions}">
+            <td><a th:href="@{/admin/batches/{id}(id=${b.id})}" th:text="'v' + ${b.version}"></a></td>
+            <td th:text="${b.status}"></td>
+            <td th:text="${b.recordCount}"></td>
+            <td th:text="${b.sealedAt}"></td>
+            <td th:text="${b.correctionReason}"></td>
+            <td>
+                <form th:if="${!b.sealed()}" th:action="@{/admin/batches/{id}/discard(id=${b.id})}" method="post">
+                    <button class="link" type="submit">Discard draft</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${versions.isEmpty()}"><td colspan="6">No uploads yet.</td></tr>
+        </tbody>
+    </table>
+    <p th:if="${nextBefore}"><a th:href="@{/admin/series/{id}(id=${series.id},before=${nextBefore})}">Older versions</a></p>
+
+    <section th:if="${canUpload}">
+        <h2>Upload results</h2>
+        <p>CSV, UTF-8, at most 5 MB, with this header row:</p>
+        <pre th:text="${columns}"></pre>
+        <p class="muted">Uploading again before sealing replaces the draft. Nothing is stored if any row has a problem.</p>
+        <form th:action="@{/admin/series/{id}/uploads(id=${series.id})}" method="post" enctype="multipart/form-data" class="stack">
+            <input type="file" name="file" accept=".csv,text/csv" required>
+            <button type="submit">Upload and check</button>
+        </form>
+    </section>
+
+    <section th:if="${canCorrect}">
+        <h2>Correct sealed results</h2>
+        <p>Sealed marks are never changed. A correction creates a new version that you seal separately,
+            linked to the previous root. Upload only the rows whose values change, with the same header:</p>
+        <pre th:text="${columns}"></pre>
+        <form th:action="@{/admin/series/{id}/corrections(id=${series.id})}" method="post" enctype="multipart/form-data" class="stack">
+            <label>Reason (shown with the new version) <textarea name="reason" required minlength="10" maxlength="500"></textarea></label>
+            <input type="file" name="file" accept=".csv,text/csv" required>
+            <button type="submit">Create correction draft</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

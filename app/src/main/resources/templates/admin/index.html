@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head('Series')}"></head>
+<body>
+<header th:replace="~{fragments :: adminNav}"></header>
+<main class="page">
+    <div th:replace="~{fragments :: flash}"></div>
+    <h1>Result series</h1>
+    <p class="admin-links"><a th:href="@{/admin/analytics}">Term trends</a><a th:href="@{/demo}">Try-to-cheat demo</a></p>
+    <table>
+        <thead><tr><th>Code</th><th>Title</th><th>Term</th></tr></thead>
+        <tbody>
+        <tr th:each="s : ${series}">
+            <td><a th:href="@{/admin/series/{id}(id=${s.id})}" th:text="${s.code}"></a></td>
+            <td th:text="${s.title}"></td>
+            <td th:text="${s.term}"></td>
+        </tr>
+        <tr th:if="${series.isEmpty()}"><td colspan="3">No series yet.</td></tr>
+        </tbody>
+    </table>
+    <p th:if="${nextAfter}"><a th:href="@{/admin(after=${nextAfter})}">Next page</a></p>
+
+    <h2>New series</h2>
+    <form th:action="@{/admin/series}" method="post" class="stack">
+        <label>Code <input name="code" required maxlength="64" placeholder="BSC-CS-SEM3-2026"></label>
+        <label>Title <input name="title" required maxlength="200" placeholder="B.Sc. Computer Science, Semester 3"></label>
+        <label>Term <input name="term" required maxlength="20" placeholder="2026-T1"></label>
+        <button type="submit">Create series</button>
+    </form>
+</main>
+</body>
+</html>
