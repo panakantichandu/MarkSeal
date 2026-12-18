@@ -4,21 +4,25 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Try to cheat · MarkSeal</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/css/icon.svg}">
     <link rel="stylesheet" th:href="@{/css/app.css}">
     <script type="module" th:src="@{/js/demo-page.js}"></script>
 </head>
 <body class="verify" data-state="working">
-<main class="page narrow-wide">
-    <p><a th:href="@{/}">MarkSeal</a></p>
+<header th:replace="~{fragments :: publicNav}"></header>
+<main class="page">
     <h1>Try to cheat</h1>
-    <p>This is a sealed batch of 60 invented results. Change one mark, as a dishonest insider with
+    <p class="lead">This is a sealed batch of 60 invented results. Change one mark, as a dishonest insider with
         access to the database might, and watch what happens to the seal. Everything happens in your
         browser: nothing is sent to or saved on the server.</p>
 
     <section class="status" aria-live="polite">
-        <h2 id="status-title">Loading…</h2>
-        <p id="status-detail">Fetching the sealed demo batch.</p>
-        <noscript><p>This demo needs JavaScript.</p></noscript>
+        <span class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="i-ok" d="M5 12.5l4.5 4.5L19 7.5"/><path class="i-bad" d="M6.5 6.5l11 11M17.5 6.5l-11 11"/><path class="i-warn" d="M12 5.5v8M12 18v.1"/><path class="i-work" d="M12 4a8 8 0 1 0 8 8"/></svg></span>
+        <div>
+            <h2 id="status-title">Loading…</h2>
+            <p id="status-detail">Fetching the sealed demo batch.</p>
+            <noscript><p>This demo needs JavaScript.</p></noscript>
+        </div>
     </section>
 
     <form id="cheat" class="cheat" hidden>
@@ -39,10 +43,10 @@
 
         <h2>What changed, from the record up to the root</h2>
         <p id="path-note" class="muted">Change a mark to see the hashes on its path.</p>
-        <table>
+        <div class="table-wrap"><table>
             <thead><tr><th>Level</th><th>Node</th><th>Sealed hash</th><th>Recomputed hash</th></tr></thead>
             <tbody id="path"></tbody>
-        </table>
+        </table></div>
 
         <h2>Finding the altered record</h2>
         <p id="locate-summary" class="muted">An auditor starts at the root and only looks inside the parts whose
@@ -50,10 +54,10 @@
         <ol id="locate-steps" class="steps"></ol>
 
         <h2>The sealed records</h2>
-        <table>
+        <div class="table-wrap scroll" tabindex="0" role="region" aria-label="Sealed records"><table>
             <thead><tr><th>Leaf</th><th>Record</th><th>Student</th><th>Subject</th><th>Marks</th></tr></thead>
             <tbody id="records"></tbody>
-        </table>
+        </table></div>
     </section>
 </main>
 </body>

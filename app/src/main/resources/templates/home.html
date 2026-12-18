@@ -1,14 +1,87 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head th:replace="~{fragments :: head('Home')}"></head>
-<body>
-<main class="page">
-    <h1>MarkSeal</h1>
-    <p>Tamper-evident college results. Every published result set is sealed with a Merkle tree,
-        and its root is published on GitHub, so any later change to a mark is detectable.</p>
-    <p>Students: scan the QR code on your result slip to check your own result.</p>
-    <p><a th:href="@{/demo}">Try to cheat</a>: change a sealed mark yourself and see how it is caught.</p>
-    <p><a th:href="@{/admin}">Staff sign-in</a></p>
+<head th:replace="~{fragments :: head('Tamper-evident college results')}"></head>
+<body class="home">
+<header th:replace="~{fragments :: publicNav}"></header>
+<main>
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-copy">
+                <h1>Change one mark and the seal breaks.</h1>
+                <p>MarkSeal seals every published set of college results and posts the seal on GitHub.
+                    If a mark is altered later, anyone can tell.</p>
+                <div class="actions">
+                    <a class="button" th:href="@{/demo}">Try to cheat</a>
+                    <a class="button ghost" th:href="@{/admin}">Staff sign-in</a>
+                </div>
+            </div>
+            <!-- The checkbox drives the drawing in CSS, so it needs no script. -->
+            <div class="seal-play">
+                <input type="checkbox" id="alter">
+                <svg class="seal-tree" viewBox="0 0 514 360" aria-hidden="true">
+            <path class="edge l1" pathLength="1" d="M40 300L71 222"/>
+            <path class="edge l1" pathLength="1" d="M102 300L71 222"/>
+            <path class="edge l1 hot" pathLength="1" d="M164 300L195 222"/>
+            <path class="edge l1" pathLength="1" d="M226 300L195 222"/>
+            <path class="edge l1" pathLength="1" d="M288 300L319 222"/>
+            <path class="edge l1" pathLength="1" d="M350 300L319 222"/>
+            <path class="edge l1" pathLength="1" d="M412 300L443 222"/>
+            <path class="edge l1" pathLength="1" d="M474 300L443 222"/>
+            <path class="edge l2" pathLength="1" d="M71 222L133 144"/>
+            <path class="edge l2 hot" pathLength="1" d="M195 222L133 144"/>
+            <path class="edge l2" pathLength="1" d="M319 222L381 144"/>
+            <path class="edge l2" pathLength="1" d="M443 222L381 144"/>
+            <path class="edge l3 hot" pathLength="1" d="M133 144L257 56"/>
+            <path class="edge l3" pathLength="1" d="M381 144L257 56"/>
+            <circle class="dot l1" cx="71" cy="222" r="9"/>
+            <circle class="dot l1 hot" cx="195" cy="222" r="9"/>
+            <circle class="dot l1" cx="319" cy="222" r="9"/>
+            <circle class="dot l1" cx="443" cy="222" r="9"/>
+            <circle class="dot l2 hot" cx="133" cy="144" r="9"/>
+            <circle class="dot l2" cx="381" cy="144" r="9"/>
+            <rect class="slip" x="17" y="300" width="46" height="46" rx="7"/>
+            <text x="40" y="329">61</text>
+            <rect class="slip" x="79" y="300" width="46" height="46" rx="7"/>
+            <text x="102" y="329">78</text>
+            <rect class="slip hot" x="141" y="300" width="46" height="46" rx="7"/>
+            <text class="before" x="164" y="329">42</text><text class="after" x="164" y="329">92</text>
+            <rect class="slip" x="203" y="300" width="46" height="46" rx="7"/>
+            <text x="226" y="329">55</text>
+            <rect class="slip" x="265" y="300" width="46" height="46" rx="7"/>
+            <text x="288" y="329">83</text>
+            <rect class="slip" x="327" y="300" width="46" height="46" rx="7"/>
+            <text x="350" y="329">67</text>
+            <rect class="slip" x="389" y="300" width="46" height="46" rx="7"/>
+            <text x="412" y="329">90</text>
+            <rect class="slip" x="451" y="300" width="46" height="46" rx="7"/>
+            <text x="474" y="329">72</text>
+            <circle class="root hot" cx="257" cy="56" r="32"/><path class="tick" d="M244 57l9 9 18-20"/>
+            <path class="cross" d="M246 45l22 22M268 45l-22 22"/>
+                </svg>
+                <div class="seal-play-bar">
+                    <label for="alter">Change 42 to 92</label>
+                    <p class="when-sealed">Eight marks, one seal.</p>
+                    <p class="when-altered">The seal no longer matches.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="page how">
+        <h2>How a result stays honest</h2>
+        <ol>
+            <li><h3>The college seals the results</h3>
+                <p>Every mark is hashed, and the hashes are combined in pairs until one is left: the seal.</p></li>
+            <li><h3>The seal is made public</h3>
+                <p>It is committed to a public GitHub repository, where MarkSeal cannot quietly replace it.</p></li>
+            <li><h3>Your browser checks your marks</h3>
+                <p>It rebuilds the seal from your own result and compares it with the public one.</p></li>
+        </ol>
+        <div class="card student-note">
+            <h2>Checking your own result?</h2>
+            <p>Scan the QR code on your result slip. You don't need an account.</p>
+        </div>
+    </section>
 </main>
 </body>
 </html>

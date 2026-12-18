@@ -1,16 +1,76 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head th:replace="~{fragments :: head('Sign in')}"></head>
-<body>
-<main class="page narrow">
-    <h1>Staff sign-in</h1>
-    <p class="flash bad" th:if="${param.error}">Wrong username or password.</p>
-    <p class="flash ok" th:if="${param.logout}">You have signed out.</p>
-    <form th:action="@{/login}" method="post" class="stack">
-        <label>Username <input name="username" autocomplete="username" required></label>
-        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
-        <button type="submit">Sign in</button>
-    </form>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in · MarkSeal</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/css/icon.svg}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script type="module" th:src="@{/js/login-page.js}"></script>
+</head>
+<body class="login">
+<aside class="login-art">
+    <a class="brand" th:href="@{/}"><img th:src="@{/css/icon.svg}" alt="" width="28" height="28">MarkSeal</a>
+    <svg class="seal-tree" viewBox="0 0 514 360" aria-hidden="true">
+            <path class="edge l1" pathLength="1" d="M40 300L71 222"/>
+            <path class="edge l1" pathLength="1" d="M102 300L71 222"/>
+            <path class="edge l1" pathLength="1" d="M164 300L195 222"/>
+            <path class="edge l1" pathLength="1" d="M226 300L195 222"/>
+            <path class="edge l1" pathLength="1" d="M288 300L319 222"/>
+            <path class="edge l1" pathLength="1" d="M350 300L319 222"/>
+            <path class="edge l1" pathLength="1" d="M412 300L443 222"/>
+            <path class="edge l1" pathLength="1" d="M474 300L443 222"/>
+            <path class="edge l2" pathLength="1" d="M71 222L133 144"/>
+            <path class="edge l2" pathLength="1" d="M195 222L133 144"/>
+            <path class="edge l2" pathLength="1" d="M319 222L381 144"/>
+            <path class="edge l2" pathLength="1" d="M443 222L381 144"/>
+            <path class="edge l3" pathLength="1" d="M133 144L257 56"/>
+            <path class="edge l3" pathLength="1" d="M381 144L257 56"/>
+            <circle class="dot l1" cx="71" cy="222" r="9"/>
+            <circle class="dot l1" cx="195" cy="222" r="9"/>
+            <circle class="dot l1" cx="319" cy="222" r="9"/>
+            <circle class="dot l1" cx="443" cy="222" r="9"/>
+            <circle class="dot l2" cx="133" cy="144" r="9"/>
+            <circle class="dot l2" cx="381" cy="144" r="9"/>
+            <rect class="slip" x="17" y="300" width="46" height="46" rx="7"/>
+            <text x="40" y="329">61</text>
+            <rect class="slip" x="79" y="300" width="46" height="46" rx="7"/>
+            <text x="102" y="329">78</text>
+            <rect class="slip" x="141" y="300" width="46" height="46" rx="7"/>
+            <text x="164" y="329">42</text>
+            <rect class="slip" x="203" y="300" width="46" height="46" rx="7"/>
+            <text x="226" y="329">55</text>
+            <rect class="slip" x="265" y="300" width="46" height="46" rx="7"/>
+            <text x="288" y="329">83</text>
+            <rect class="slip" x="327" y="300" width="46" height="46" rx="7"/>
+            <text x="350" y="329">67</text>
+            <rect class="slip" x="389" y="300" width="46" height="46" rx="7"/>
+            <text x="412" y="329">90</text>
+            <rect class="slip" x="451" y="300" width="46" height="46" rx="7"/>
+            <text x="474" y="329">72</text>
+            <circle class="root" cx="257" cy="56" r="32"/><path class="tick" d="M244 57l9 9 18-20"/>
+    </svg>
+    <p>Upload results, seal them, and issue the codes students use to check their marks.</p>
+</aside>
+<main>
+    <div class="login-form">
+        <h1>Staff sign-in</h1>
+        <p class="flash bad" role="alert" th:if="${param.error}">Wrong username or password.</p>
+        <p class="flash ok" role="status" th:if="${param.logout}">You have signed out.</p>
+        <form th:action="@{/login}" method="post" class="stack">
+            <label>Username <input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus></label>
+            <div class="field">
+                <label for="password">Password</label>
+                <div class="password">
+                    <input id="password" name="password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+                    <button type="button" id="show-password" class="link" aria-label="Show password" hidden>Show</button>
+                </div>
+                <p id="caps-lock" class="hint" role="status" hidden>Caps Lock is on.</p>
+            </div>
+            <button type="submit">Sign in</button>
+        </form>
+        <p class="muted">Students don't need an account: scan the QR code on your result slip.</p>
+    </div>
 </main>
 </body>
 </html>

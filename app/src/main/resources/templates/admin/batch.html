@@ -2,14 +2,14 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head th:replace="~{fragments :: head(${batch.seriesCode} + ' v' + ${batch.version})}"></head>
 <body>
-<header th:replace="~{fragments :: adminNav}"></header>
+<header th:replace="~{fragments :: adminNav('series')}"></header>
 <main class="page">
     <div th:replace="~{fragments :: flash}"></div>
-    <p><a th:href="@{/admin/series/{id}(id=${batch.seriesId})}" th:text="'← ' + ${batch.seriesTitle}"></a></p>
+    <a class="back" th:href="@{/admin/series/{id}(id=${batch.seriesId})}" th:text="'← ' + ${batch.seriesTitle}"></a>
     <h1><span th:text="${batch.seriesCode}"></span> · version <span th:text="${batch.version}"></span>
-        <span class="tag" th:text="${batch.status}"></span></h1>
+        <span class="tag" th:classappend="${batch.sealed()} ? 'sealed' : 'draft'" th:text="${batch.sealed()} ? 'Sealed' : 'Draft'"></span></h1>
 
-    <dl class="facts">
+    <dl class="facts card">
         <dt>Batch ID</dt><dd><code th:text="${batch.id}"></code></dd>
         <th:block th:if="${batch.correctionReason}">
             <dt>Correction reason</dt><dd th:text="${batch.correctionReason}"></dd>
@@ -25,17 +25,19 @@
         </th:block>
     </dl>
 
-    <form th:unless="${batch.sealed()}" th:action="@{/admin/batches/{id}/seal(id=${batch.id})}" method="post">
+    <form class="card seal-card" th:unless="${batch.sealed()}" th:action="@{/admin/batches/{id}/seal(id=${batch.id})}" method="post">
+        <h2>Ready to seal?</h2>
         <p>Sealing is permanent: sealed marks can only be changed by a correction, which creates a new version.</p>
         <button type="submit">Seal this version</button>
     </form>
 
     <section th:if="${batch.sealed()}">
-        <p>
-            <a th:href="@{/admin/batches/{id}/statement.json(id=${batch.id})}">Download statement (JSON)</a>
-            · commit it to the public repository as <code th:text="'statements/' + ${batch.id} + '.json'"></code>
-            · <a th:href="@{/admin/batches/{id}/export.csv(id=${batch.id})}">Export records (CSV)</a>
-        </p>
+        <div class="actions">
+            <a class="button" th:href="@{/admin/batches/{id}/statement.json(id=${batch.id})}">Download statement (JSON)</a>
+            <a class="button secondary" th:href="@{/admin/batches/{id}/export.csv(id=${batch.id})}">Export records (CSV)</a>
+        </div>
+        <p class="muted">Commit the statement to the public repository as
+            <code th:text="'statements/' + ${batch.id} + '.json'"></code>, so students can check against it.</p>
         <h2>Audit</h2>
         <form th:action="@{/admin/batches/{id}/audit(id=${batch.id})}" method="post">
             <button type="submit">Run full audit</button>
@@ -58,6 +60,7 @@
                 <li th:if="${audit.unexplainedNodes() > 0}">The stored tree is internally inconsistent, so some altered records may not be located.</li>
                 <li th:if="${!audit.rootMatches() and audit.altered().isEmpty()}">The root differs but no record could be located: the stored tree nodes were probably rewritten too.</li>
             </ul>
+            <div class="table-wrap">
             <table th:unless="${audit.altered().isEmpty()}">
                 <thead><tr><th>Leaf</th><th>Altered record</th></tr></thead>
                 <tbody>
@@ -67,25 +70,28 @@
                 </tr>
                 </tbody>
             </table>
+            </div>
         </div>
     </section>
 
     <h2>Records</h2>
+    <div class="table-wrap">
     <table>
-        <thead><tr><th>Record</th><th>Student</th><th>Name</th><th>Subject</th><th>Marks</th><th>Max</th><th>Pass</th></tr></thead>
+        <thead><tr><th>Record</th><th>Student</th><th>Name</th><th>Subject</th><th class="num">Marks</th><th class="num">Max</th><th class="num">Pass</th></tr></thead>
         <tbody>
         <tr th:each="r : ${records}" th:class="${r.corrected()} ? 'corrected'">
             <td><code th:text="${r.recordId()}"></code></td>
             <td th:text="${r.studentId()}"></td>
             <td th:text="${r.studentName()}"></td>
             <td th:text="${r.subjectCode()} + ' ' + ${r.subjectName()}"></td>
-            <td th:text="${r.marks()}"></td>
-            <td th:text="${r.maxMarks()}"></td>
-            <td th:text="${r.passMarks()}"></td>
+            <td class="num" th:text="${r.marks()}"></td>
+            <td class="num" th:text="${r.maxMarks()}"></td>
+            <td class="num" th:text="${r.passMarks()}"></td>
         </tr>
         </tbody>
     </table>
-    <p th:if="${nextAfter}"><a th:href="@{/admin/batches/{id}(id=${batch.id},after=${nextAfter})}">Next page</a></p>
+    </div>
+    <p th:if="${nextAfter}"><a class="button secondary" th:href="@{/admin/batches/{id}(id=${batch.id},after=${nextAfter})}">Next page</a></p>
 </main>
 </body>
 </html>

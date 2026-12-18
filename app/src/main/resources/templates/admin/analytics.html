@@ -2,12 +2,12 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head th:replace="~{fragments :: chartHead(${series.code} + ' analytics')}"></head>
 <body>
-<header th:replace="~{fragments :: adminNav}"></header>
+<header th:replace="~{fragments :: adminNav('series')}"></header>
 <main class="page">
-    <p><a th:href="@{/admin/series/{id}(id=${series.id})}" th:text="'← ' + ${series.title}"></a></p>
+    <a class="back" th:href="@{/admin/series/{id}(id=${series.id})}" th:text="'← ' + ${series.title}"></a>
     <h1>Analytics · <span th:text="${series.code}"></span></h1>
 
-    <p th:unless="${batch}">Nothing is sealed in this series yet. Analytics cover sealed results only.</p>
+    <p class="empty-note" th:unless="${batch}">Nothing is sealed in this series yet. Analytics cover sealed results only.</p>
 
     <th:block th:if="${batch}">
         <p class="muted">Version <span th:text="${batch.version}"></span>, the version students see.
@@ -26,47 +26,53 @@
         <div class="chart-box">
             <canvas id="subject-chart" role="img" aria-label="Pass rate by subject, as a bar chart. The same numbers are in the table below."></canvas>
         </div>
+        <div class="table-wrap">
         <table data-chart="bar" data-canvas="subject-chart" data-unit="%">
-            <thead><tr><th>Subject</th><th>Results</th><th data-series="Pass rate">Pass rate %</th><th>Average %</th><th>Median %</th></tr></thead>
+            <thead><tr><th>Subject</th><th class="num">Results</th><th class="num" data-series="Pass rate">Pass rate %</th><th class="num">Average %</th><th class="num">Median %</th></tr></thead>
             <tbody>
             <tr th:each="s : ${subjects}">
                 <td th:text="${s.subjectCode()} + ' ' + ${s.subjectName()}"></td>
-                <td th:text="${s.records()}"></td>
-                <td th:text="${s.passRate()}"></td>
-                <td th:text="${s.averagePercent()}"></td>
-                <td th:text="${s.medianPercent()}"></td>
+                <td class="num" th:text="${s.records()}"></td>
+                <td class="num" th:text="${s.passRate()}"></td>
+                <td class="num" th:text="${s.averagePercent()}"></td>
+                <td class="num" th:text="${s.medianPercent()}"></td>
             </tr>
             </tbody>
         </table>
+        </div>
 
         <h2>Unusual changes between versions</h2>
         <p class="muted">A changed mark is unusual if it turns a pass into a fail (or back), or moves by at least
             <span th:text="${unusualPoints}"></span> percentage points.</p>
         <p th:if="${versionChanges.isEmpty()}">No corrections have been sealed in this series.</p>
+        <div class="table-wrap">
         <table th:unless="${versionChanges.isEmpty()}">
-            <thead><tr><th>Version</th><th>Reason</th><th>Marks changed</th><th>Unusual</th></tr></thead>
+            <thead><tr><th>Version</th><th>Reason</th><th class="num">Marks changed</th><th class="num">Unusual</th></tr></thead>
             <tbody>
             <tr th:each="v : ${versionChanges}">
                 <td th:text="'v' + ${v.version()}"></td>
                 <td th:text="${v.reason()}"></td>
-                <td th:text="${v.changedMarks()}"></td>
-                <td th:text="${v.unusual()}"></td>
+                <td class="num" th:text="${v.changedMarks()}"></td>
+                <td class="num" th:text="${v.unusual()}"></td>
             </tr>
             </tbody>
         </table>
+        </div>
+        <div class="table-wrap">
         <table th:unless="${changes.isEmpty()}" class="spaced">
-            <thead><tr><th>Version</th><th>Record</th><th>Before</th><th>After</th><th>Why it is unusual</th></tr></thead>
+            <thead><tr><th>Version</th><th>Record</th><th class="num">Before</th><th class="num">After</th><th>Why it is unusual</th></tr></thead>
             <tbody>
             <tr th:each="c : ${changes}">
                 <td th:text="'v' + ${c.version()}"></td>
                 <td><code th:text="${c.recordId()}"></code></td>
-                <td th:text="${c.before()} + ' / ' + ${c.maxMarks()}"></td>
-                <td th:text="${c.after()} + ' / ' + ${c.maxMarks()}"></td>
+                <td class="num" th:text="${c.before()} + ' / ' + ${c.maxMarks()}"></td>
+                <td class="num" th:text="${c.after()} + ' / ' + ${c.maxMarks()}"></td>
                 <td th:text="${c.crossesPass()} ? (${c.largeMove()} ? 'Crosses the pass mark; large change' : 'Crosses the pass mark') : 'Large change'"></td>
             </tr>
             </tbody>
         </table>
-        <p th:if="${nextAfter}"><a th:href="@{/admin/series/{id}/analytics(id=${series.id},after=${nextAfter})}">More changes</a></p>
+        </div>
+        <p th:if="${nextAfter}"><a class="button secondary" th:href="@{/admin/series/{id}/analytics(id=${series.id},after=${nextAfter})}">More changes</a></p>
     </th:block>
 </main>
 </body>

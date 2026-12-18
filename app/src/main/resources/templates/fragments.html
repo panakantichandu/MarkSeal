@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${title} + ' · MarkSeal'">MarkSeal</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/css/icon.svg}">
     <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <!-- Admin pages with charts. Chart.js is served from this app (see app/pom.xml), never from a CDN. -->
@@ -11,18 +12,35 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${title} + ' · MarkSeal'">MarkSeal</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/css/icon.svg}">
     <link rel="stylesheet" th:href="@{/css/app.css}">
     <script defer th:src="@{/webjars/chart.js/4.6.3/dist/chart.umd.min.js}"></script>
     <script type="module" th:src="@{/js/analytics-page.js}"></script>
 </head>
 <body>
-<header th:fragment="adminNav" class="nav">
-    <a class="brand" th:href="@{/admin}">MarkSeal admin</a>
-    <form th:action="@{/logout}" method="post"><button class="link" type="submit">Sign out</button></form>
+<header th:fragment="adminNav(active)" class="nav">
+    <div class="nav-inner">
+        <a class="brand" th:href="@{/admin}"><img th:src="@{/css/icon.svg}" alt="" width="28" height="28">MarkSeal</a>
+        <nav aria-label="Staff">
+            <a th:href="@{/admin}" th:attr="aria-current=${active == 'series'} ? 'page'">Series</a>
+            <a th:href="@{/admin/analytics}" th:attr="aria-current=${active == 'trends'} ? 'page'">Trends</a>
+            <a th:href="@{/demo}">Demo</a>
+        </nav>
+        <form th:action="@{/logout}" method="post"><button class="link" type="submit">Sign out</button></form>
+    </div>
+</header>
+<header th:fragment="publicNav" class="nav">
+    <div class="nav-inner">
+        <a class="brand" th:href="@{/}"><img th:src="@{/css/icon.svg}" alt="" width="28" height="28">MarkSeal</a>
+        <nav class="end" aria-label="Main">
+            <a th:href="@{/demo}">Demo</a>
+            <a th:href="@{/admin}">Staff sign-in</a>
+        </nav>
+    </div>
 </header>
 <div th:fragment="flash">
-    <p class="flash ok" th:if="${message}" th:text="${message}"></p>
-    <p class="flash bad" th:if="${error}" th:text="${error}"></p>
+    <p class="flash ok" role="status" th:if="${message}" th:text="${message}"></p>
+    <p class="flash bad" role="alert" th:if="${error}" th:text="${error}"></p>
 </div>
 </body>
 </html>

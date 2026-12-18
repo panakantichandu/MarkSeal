@@ -2,9 +2,9 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head th:replace="~{fragments :: head('QR codes')}"></head>
 <body>
-<header th:replace="~{fragments :: adminNav}"></header>
+<header th:replace="~{fragments :: adminNav('series')}"></header>
 <main class="page">
-    <p><a th:href="@{/admin/series/{id}(id=${seriesId})}">← Back to the series</a></p>
+    <a class="back" th:href="@{/admin/series/{id}(id=${seriesId})}">← Back to the series</a>
     <h1>Student QR codes</h1>
     <p th:unless="${batch}" class="flash bad">Seal a version before issuing QR codes.</p>
     <th:block th:if="${batch}">
@@ -12,16 +12,18 @@
             (now <strong th:text="'v' + ${batch.version}"></strong> of
             <span th:text="${batch.seriesTitle}"></span>), so codes stay valid after a correction.</p>
         <p><strong th:text="${activeTokens}"></strong> codes are active.</p>
-        <p class="flash bad">Codes are shown only once, because only a hash of each is stored.
+        <p class="flash warn">Codes are shown only once, because only a hash of each is stored.
             Issuing codes replaces every active code of this series.</p>
-        <form th:action="@{/admin/series/{id}/tokens(id=${seriesId})}" method="post" target="_blank" class="stack">
+        <div class="actions">
+        <form th:action="@{/admin/series/{id}/tokens(id=${seriesId})}" method="post" target="_blank">
             <input type="hidden" name="format" value="html">
             <button type="submit">Issue codes as a printable sheet</button>
         </form>
-        <form th:action="@{/admin/series/{id}/tokens(id=${seriesId})}" method="post" class="stack">
+        <form th:action="@{/admin/series/{id}/tokens(id=${seriesId})}" method="post">
             <input type="hidden" name="format" value="csv">
-            <button type="submit">Issue codes as CSV links</button>
+            <button type="submit" class="secondary">Issue codes as CSV links</button>
         </form>
+        </div>
     </th:block>
 </main>
 </body>

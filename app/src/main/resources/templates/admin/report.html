@@ -2,13 +2,14 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head th:replace="~{fragments :: head('Upload report')}"></head>
 <body>
-<header th:replace="~{fragments :: adminNav}"></header>
+<header th:replace="~{fragments :: adminNav('series')}"></header>
 <main class="page">
+    <a class="back" th:href="@{/admin/series/{id}(id=${seriesId})}">← Back to the series</a>
     <h1>Upload report</h1>
     <p th:if="${report.ok()}" class="flash ok">
         No problems found. <span th:text="${report.rowsAccepted()}"></span> rows are in the draft.
-        <a th:href="@{/admin/batches/{id}(id=${draftBatchId})}">Review and seal the draft</a>
     </p>
+    <p th:if="${report.ok()}"><a class="button" th:href="@{/admin/batches/{id}(id=${draftBatchId})}">Review and seal the draft</a></p>
     <p th:unless="${report.ok()}" class="flash bad">
         <span th:text="${report.errorCount()}"></span> problem(s) found. Nothing was stored.
         Fix the file and upload it again. No mark was changed.
@@ -21,7 +22,8 @@
     </ul>
     <th:block th:unless="${report.ok()}">
         <p th:if="${report.truncated()}" class="muted">Showing the first <span th:text="${report.errors().size()}"></span> problems.</p>
-        <p><a th:href="@{/admin/reports/last.csv}">Download problems as CSV</a></p>
+        <p><a class="button secondary" th:href="@{/admin/reports/last.csv}">Download problems as CSV</a></p>
+        <div class="table-wrap">
         <table>
             <thead><tr><th>Row</th><th>Field</th><th>Problem</th><th>How to fix</th></tr></thead>
             <tbody>
@@ -33,8 +35,8 @@
             </tr>
             </tbody>
         </table>
+        </div>
     </th:block>
-    <p><a th:href="@{/admin/series/{id}(id=${seriesId})}">Back to the series</a></p>
 </main>
 </body>
 </html>

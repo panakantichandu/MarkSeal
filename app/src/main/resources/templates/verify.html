@@ -5,24 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
     <title>Check your result · MarkSeal</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/css/icon.svg}">
     <link rel="stylesheet" th:href="@{/css/app.css}">
     <script type="module" th:src="@{/js/verify-page.js}"></script>
 </head>
 <body class="verify" data-state="working">
+<header class="nav"><div class="nav-inner"><a class="brand" th:href="@{/}"><img th:src="@{/css/icon.svg}" alt="" width="28" height="28">MarkSeal</a></div></header>
 <main class="page narrow-wide">
     <section class="status" aria-live="polite">
-        <h1 id="status-title">Checking…</h1>
-        <p id="status-detail">This page checks your result in your own browser.</p>
-        <noscript><p>This check needs JavaScript.</p></noscript>
+        <span class="status-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="i-ok" d="M5 12.5l4.5 4.5L19 7.5"/><path class="i-bad" d="M6.5 6.5l11 11M17.5 6.5l-11 11"/><path class="i-warn" d="M12 5.5v8M12 18v.1"/><path class="i-work" d="M12 4a8 8 0 1 0 8 8"/></svg></span>
+        <div>
+            <h1 id="status-title">Checking…</h1>
+            <p id="status-detail">This page checks your result in your own browser.</p>
+            <noscript><p>This check needs JavaScript.</p></noscript>
+        </div>
     </section>
 
-    <section id="result" hidden>
+    <section id="result" class="card" hidden>
         <h2 id="student"></h2>
         <p><span id="series"></span><br><span id="version" class="muted"></span></p>
-        <table>
+        <div class="table-wrap"><table class="result-table">
             <thead><tr><th>Subject</th><th>Marks</th><th>Result</th><th>Seal check</th></tr></thead>
             <tbody id="records"></tbody>
-        </table>
+        </table></div>
 
         <details>
             <summary>How this check works</summary>

@@ -56,7 +56,10 @@ function drawRecords(alteredLeaves = [], shownMarks = new Map()) {
 }
 
 function reset() {
-  for (const node of $('tree').children) node.className = 'node';
+  for (const node of $('tree').children) {
+    node.className = 'node';
+    node.style.transitionDelay = '';
+  }
   $('path').replaceChildren();
   $('path-note').textContent = 'Change a mark to see the hashes on its path.';
   $('locate-steps').replaceChildren();
@@ -85,7 +88,12 @@ async function cheat(event) {
   const found = locate(batch, recomputedNodes(result));
 
   for (const s of result.siblings) $(`node-${s.level}-${s.index}`).classList.add('sibling');
-  for (const p of result.path) if (p.changed) $(`node-${p.level}-${p.index}`).classList.add('changed');
+  for (const p of result.path) {
+    if (!p.changed) continue;
+    const node = $(`node-${p.level}-${p.index}`);
+    node.style.transitionDelay = `${p.level * 90}ms`; // the change climbs from the record to the root
+    node.classList.add('changed');
+  }
 
   const tbody = $('path');
   for (const p of [...result.path].reverse()) {
