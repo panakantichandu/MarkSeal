@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: chartHead('Term trends')}"></head>
+<body>
+<header th:replace="~{fragments :: adminNav}"></header>
+<main class="page">
+    <p><a th:href="@{/admin}">← All series</a></p>
+    <h1>Term trends</h1>
+    <p class="muted">The latest sealed version of every series, grouped by term (at most the last
+        <span th:text="${maxTerms}"></span> terms). Percentages are marks as a share of each subject's maximum.</p>
+
+    <p th:if="${terms.isEmpty()}">Nothing is sealed yet.</p>
+    <th:block th:unless="${terms.isEmpty()}">
+        <div class="chart-box">
+            <canvas id="trend-chart" role="img" aria-label="Pass rate and average mark by term, as a line chart. The same numbers are in the table below."></canvas>
+        </div>
+        <table data-chart="line" data-canvas="trend-chart" data-unit="%">
+            <thead><tr><th>Term</th><th>Series</th><th>Results</th><th data-series="Pass rate">Pass rate %</th><th data-series="Average mark">Average %</th><th>Median %</th></tr></thead>
+            <tbody>
+            <tr th:each="t : ${terms}">
+                <td th:text="${t.term()}"></td>
+                <td th:text="${t.series()}"></td>
+                <td th:text="${t.records()}"></td>
+                <td th:text="${t.passRate()}"></td>
+                <td th:text="${t.averagePercent()}"></td>
+                <td th:text="${t.medianPercent()}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </th:block>
+</main>
+</body>
+</html>
