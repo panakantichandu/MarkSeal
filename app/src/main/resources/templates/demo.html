@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Try to cheat · MarkSeal</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script type="module" th:src="@{/js/demo-page.js}"></script>
+</head>
+<body class="verify" data-state="working">
+<main class="page narrow-wide">
+    <p><a th:href="@{/}">MarkSeal</a></p>
+    <h1>Try to cheat</h1>
+    <p>This is a sealed batch of 60 invented results. Change one mark, as a dishonest insider with
+        access to the database might, and watch what happens to the seal. Everything happens in your
+        browser: nothing is sent to or saved on the server.</p>
+
+    <section class="status" aria-live="polite">
+        <h2 id="status-title">Loading…</h2>
+        <p id="status-detail">Fetching the sealed demo batch.</p>
+        <noscript><p>This demo needs JavaScript.</p></noscript>
+    </section>
+
+    <form id="cheat" class="cheat" hidden>
+        <label>Result <select id="record"></select></label>
+        <label>New mark <input id="mark" inputmode="decimal" autocomplete="off" required maxlength="7"></label>
+        <button type="submit">Change the mark</button>
+        <button type="button" id="undo" class="secondary">Undo</button>
+    </form>
+    <p id="form-error" class="flash bad" hidden></p>
+
+    <section id="explain" hidden>
+        <h2>The tree</h2>
+        <p class="muted">Each block is one stored hash: the root at the top, the 60 records at the bottom.
+            <span class="key changed">Red</span> hashes changed;
+            <span class="key sibling">outlined</span> neighbours were reused unchanged to recompute them.
+            Hover over a block to see its hash.</p>
+        <div id="tree" class="tree" aria-hidden="true"></div>
+
+        <h2>What changed, from the record up to the root</h2>
+        <p id="path-note" class="muted">Change a mark to see the hashes on its path.</p>
+        <table>
+            <thead><tr><th>Level</th><th>Node</th><th>Sealed hash</th><th>Recomputed hash</th></tr></thead>
+            <tbody id="path"></tbody>
+        </table>
+
+        <h2>Finding the altered record</h2>
+        <p id="locate-summary" class="muted">An auditor starts at the root and only looks inside the parts whose
+            hashes no longer match.</p>
+        <ol id="locate-steps" class="steps"></ol>
+
+        <h2>The sealed records</h2>
+        <table>
+            <thead><tr><th>Leaf</th><th>Record</th><th>Student</th><th>Subject</th><th>Marks</th></tr></thead>
+            <tbody id="records"></tbody>
+        </table>
+    </section>
+</main>
+</body>
+</html>
