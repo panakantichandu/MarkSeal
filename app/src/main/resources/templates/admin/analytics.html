@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: chartHead(${series.code} + ' analytics')}"></head>
+<body>
+<header th:replace="~{fragments :: adminNav}"></header>
+<main class="page">
+    <p><a th:href="@{/admin/series/{id}(id=${series.id})}" th:text="'← ' + ${series.title}"></a></p>
+    <h1>Analytics · <span th:text="${series.code}"></span></h1>
+
+    <p th:unless="${batch}">Nothing is sealed in this series yet. Analytics cover sealed results only.</p>
+
+    <th:block th:if="${batch}">
+        <p class="muted">Version <span th:text="${batch.version}"></span>, the version students see.
+            Percentages are marks as a share of each subject's maximum; pass rates count subject results.</p>
+
+        <div class="tiles">
+            <div class="tile"><span class="tile-value" th:text="${summary.passRate()} + '%'"></span><span class="tile-label">results passed</span></div>
+            <div class="tile"><span class="tile-value" th:text="${summary.averagePercent()} + '%'"></span><span class="tile-label">average mark</span></div>
+            <div class="tile"><span class="tile-value" th:text="${summary.medianPercent()} + '%'"></span><span class="tile-label">median mark</span></div>
+            <div class="tile"><span class="tile-value" th:text="${summary.students()}"></span><span class="tile-label">students</span></div>
+            <div class="tile"><span class="tile-value" th:text="${summary.records()}"></span><span class="tile-label">subject results</span></div>
+        </div>
+
+        <h2>Subject difficulty</h2>
+        <p class="muted">Hardest first: lowest pass rate, then lowest average.</p>
+        <div class="chart-box">
+            <canvas id="subject-chart" role="img" aria-label="Pass rate by subject, as a bar chart. The same numbers are in the table below."></canvas>
+        </div>
+        <table data-chart="bar" data-canvas="subject-chart" data-unit="%">
+            <thead><tr><th>Subject</th><th>Results</th><th data-series="Pass rate">Pass rate %</th><th>Average %</th><th>Median %</th></tr></thead>
+            <tbody>
+            <tr th:each="s : ${subjects}">
+                <td th:text="${s.subjectCode()} + ' ' + ${s.subjectName()}"></td>
+                <td th:text="${s.records()}"></td>
+                <td th:text="${s.passRate()}"></td>
+                <td th:text="${s.averagePercent()}"></td>
+                <td th:text="${s.medianPercent()}"></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <h2>Unusual changes between versions</h2>
+        <p class="muted">A changed mark is unusual if it turns a pass into a fail (or back), or moves by at least
+            <span th:text="${unusualPoints}"></span> percentage points.</p>
+        <p th:if="${versionChanges.isEmpty()}">No corrections have been sealed in this series.</p>
+        <table th:unless="${versionChanges.isEmpty()}">
+            <thead><tr><th>Version</th><th>Reason</th><th>Marks changed</th><th>Unusual</th></tr></thead>
+            <tbody>
+            <tr th:each="v : ${versionChanges}">
+                <td th:text="'v' + ${v.version()}"></td>
+                <td th:text="${v.reason()}"></td>
+                <td th:text="${v.changedMarks()}"></td>
+                <td th:text="${v.unusual()}"></td>
+            </tr>
+            </tbody>
+        </table>
+        <table th:unless="${changes.isEmpty()}" class="spaced">
+            <thead><tr><th>Version</th><th>Record</th><th>Before</th><th>After</th><th>Why it is unusual</th></tr></thead>
+            <tbody>
+            <tr th:each="c : ${changes}">
+                <td th:text="'v' + ${c.version()}"></td>
+                <td><code th:text="${c.recordId()}"></code></td>
+                <td th:text="${c.before()} + ' / ' + ${c.maxMarks()}"></td>
+                <td th:text="${c.after()} + ' / ' + ${c.maxMarks()}"></td>
+                <td th:text="${c.crossesPass()} ? (${c.largeMove()} ? 'Crosses the pass mark; large change' : 'Crosses the pass mark') : 'Large change'"></td>
+            </tr>
+            </tbody>
+        </table>
+        <p th:if="${nextAfter}"><a th:href="@{/admin/series/{id}/analytics(id=${series.id},after=${nextAfter})}">More changes</a></p>
+    </th:block>
+</main>
+</body>
+</html>
