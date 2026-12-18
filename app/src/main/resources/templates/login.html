@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head('Sign in')}"></head>
+<body>
+<main class="page narrow">
+    <h1>Staff sign-in</h1>
+    <p class="flash bad" th:if="${param.error}">Wrong username or password.</p>
+    <p class="flash ok" th:if="${param.logout}">You have signed out.</p>
+    <form th:action="@{/login}" method="post" class="stack">
+        <label>Username <input name="username" autocomplete="username" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Sign in</button>
+    </form>
+</main>
+</body>
+</html>

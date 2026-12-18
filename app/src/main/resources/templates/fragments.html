@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head(title)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · MarkSeal'">MarkSeal</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<!-- Admin pages with charts. Chart.js is served from this app (see app/pom.xml), never from a CDN. -->
+<head th:fragment="chartHead(title)">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · MarkSeal'">MarkSeal</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script defer th:src="@{/webjars/chart.js/4.6.3/dist/chart.umd.min.js}"></script>
+    <script type="module" th:src="@{/js/analytics-page.js}"></script>
+</head>
+<body>
+<header th:fragment="adminNav" class="nav">
+    <a class="brand" th:href="@{/admin}">MarkSeal admin</a>
+    <form th:action="@{/logout}" method="post"><button class="link" type="submit">Sign out</button></form>
+</header>
+<div th:fragment="flash">
+    <p class="flash ok" th:if="${message}" th:text="${message}"></p>
+    <p class="flash bad" th:if="${error}" th:text="${error}"></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head('Home')}"></head>
+<body>
+<main class="page">
+    <h1>MarkSeal</h1>
+    <p>Tamper-evident college results. Every published result set is sealed with a Merkle tree,
+        and its root is published on GitHub, so any later change to a mark is detectable.</p>
+    <p>Students: scan the QR code on your result slip to check your own result.</p>
+    <p><a th:href="@{/demo}">Try to cheat</a>: change a sealed mark yourself and see how it is caught.</p>
+    <p><a th:href="@{/admin}">Staff sign-in</a></p>
+</main>
+</body>
+</html>
