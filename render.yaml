@@ -1,0 +1,28 @@
+# Render Blueprint: one web service built from the Dockerfile. The database is Neon (external),
+# so there is no Render database here. Values marked sync: false are asked for when the
+# Blueprint is created and are never stored in this file.
+services:
+  - type: web
+    name: markseal
+    runtime: docker
+    plan: free            # 512 MB RAM; the JVM settings in the Dockerfile are sized for this
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /actuator/health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL           # jdbc:postgresql://<neon-host>/<db>?sslmode=require
+        sync: false
+      - key: DATABASE_USERNAME
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: PUBLIC_BASE_URL        # https://<service>.onrender.com, no trailing slash
+        sync: false
+      - key: STATEMENTS_BASE_URL    # https://raw.githubusercontent.com/<owner>/<repo>/main/statements/
+        sync: false
+      - key: ADMIN_USERNAME
+        sync: false
+      - key: ADMIN_PASSWORD_HASH    # from: docker run --rm -it <image> hash-password
+        sync: false
+      - key: SEED_DEMO_DATA         # loads the synthetic 5,000-record demo data on first start
+        value: "true"
