@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Check your result · MarkSeal</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script type="module" th:src="@{/js/verify-page.js}"></script>
+</head>
+<body class="verify" data-state="working">
+<main class="page narrow-wide">
+    <section class="status" aria-live="polite">
+        <h1 id="status-title">Checking…</h1>
+        <p id="status-detail">This page checks your result in your own browser.</p>
+        <noscript><p>This check needs JavaScript.</p></noscript>
+    </section>
+
+    <section id="result" hidden>
+        <h2 id="student"></h2>
+        <p><span id="series"></span><br><span id="version" class="muted"></span></p>
+        <table>
+            <thead><tr><th>Subject</th><th>Marks</th><th>Result</th><th>Seal check</th></tr></thead>
+            <tbody id="records"></tbody>
+        </table>
+
+        <details>
+            <summary>How this check works</summary>
+            <p>When results were published, every record was given a random salt and combined into a
+                Merkle tree. The tree's root, a 64-character fingerprint, was committed to a public
+                GitHub repository. Your browser has just recomputed the fingerprint from your record and
+                the hashes on its path to the root, using SHA-256, and compared it with the published
+                one. Changing any mark changes the fingerprint.</p>
+            <p>MarkSeal is tamper-evident: it cannot stop a change, but it makes a change visible.</p>
+            <dl class="facts">
+                <dt>Batch</dt><dd><code id="batch-id"></code></dd>
+                <dt>Root</dt><dd><code id="root"></code></dd>
+                <dt>Sealed</dt><dd id="sealed-at"></dd>
+                <dt>Public statement</dt><dd><a id="statement-link" rel="noreferrer noopener" target="_blank"></a></dd>
+            </dl>
+        </details>
+    </section>
+</main>
+</body>
+</html>
