@@ -5,3 +5,9 @@ target/
 .vscode/
 .env
 *.log
+
+# Local credentials and Neon tooling
+.env.*
+!.env.example
+.neon
+node_modules/
