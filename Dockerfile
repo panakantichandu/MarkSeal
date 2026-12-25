@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---- Build: compile and package. The tests run in CI (they need PostgreSQL and Node.js). ----
-FROM maven:3.9-eclipse-temurin-21 AS build
+FROM maven:3.10.2-eclipse-temurin-27 AS build
 WORKDIR /src
 COPY pom.xml ./
 COPY merkle/pom.xml merkle/
